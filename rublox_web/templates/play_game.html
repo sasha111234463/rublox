@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ game.title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/game_engine.js" defer></script>
+</head>
+<body>
+    <header>
+        <img src="/static/img/logo.png" alt="Рублокс" class="logo">
+        <a href="/" class="btn">Главная</a>
+    </header>
+
+    <main>
+        <h1>{{ game.title }}</h1>
+        <p>{{ game.description }}</p>
+
+        <div id="gameArea" style="width: 800px; height: 600px; border: 2px solid #333; position: relative; overflow: hidden;">
+            <!-- Блоки будут добавлены динамически -->
+        </div>
+
+        <div class="controls">
+            <p>Управление: стрелки ← → ↑ ↓</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>Автор: {{ game.author_id }} | Создано: {{ game.created_at }}</p>
+    </footer>
+</body>
+</html>

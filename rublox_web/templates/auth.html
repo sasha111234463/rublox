@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход / Регистрация</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <img src="/static/img/logo.png" alt="Рублокс" class="logo">
+    </header>
+
+    <main>
+        <h1>Авторизация</h1>
+
+        <!-- Форма входа -->
+        <form action="/login" method="post">
+            <h2>Вход</h2>
+            <label for="username">Логин:</label>
+            <input type="text" id="username" name="username" placeholder="Введите логин" required>
+
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" name="password" placeholder="Введите пароль" required>
+
+            <button type="submit" class="btn">Войти</button>
+        </form>
+
+        <hr>
+
+        <!-- Форма регистрации -->
+        <form action="/register" method="post">
+            <h2>Регистрация</h2>
+            <label for="reg_username">Логин (3–20 символов):</label>
+            <input type="text" id="reg_username" name="username" placeholder="Выберите логин" required>
+
+            <label for="reg_password">Пароль (минимум 6 символов):</label>
+            <input type="password" id="reg_password" name="password" placeholder="Создайте пароль" required>
+
+            <button type="submit" class="btn">Зарегистрироваться</button>
+        </form>
+
+        <div class="back-link">
+            <a href="/" class="btn">Вернуться на главную</a>
+        </div>
+    </main>
+</body>
+</html>

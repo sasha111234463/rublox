@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Рублокс</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <img src="/static/img/logo.png" alt="Рублокс" class="logo">
+        {% if user %}
+            <div class="user-panel">
+                <img src="{{ user.avatar }}" alt="Аватар" class="avatar">
+                <span>{{ user.username }}</span>
+                <a href="/logout" class="btn">Выход</a>
+            </div>
+        {% else %}
+            <a href="/auth" class="btn">Войти</a>
+        {% endif %}
+    </header>
+
+    <main>
+        <h1>Добро пожаловать в Рублокс!</h1>
+
+        {% if user %}
+            <p>Здравствуйте, {{ user.username }}!</p>
+            <a href="/editor" class="btn">Создать игру</a>
+        {% else %}
+            <p>Войдите, чтобы создавать и играть в игры.</p>
+        {% endif %}
+
+        <h2>Доступные игры:</h2>
+        {% for game in games %}
+            <div class="game-card">
+                <h3>{{ game.title }}</h3>
+                <p>{{ game.description }}</p>
+                <p><small>Автор: {{ game.author_id }} | Создано: {{ game.created_at }}</small></p>
+                <a href="/play/{{ game.id }}" class="btn">Играть</a>
+            </div>
+        {% endfor %}
+    </main>
+
+    <footer>
+        &copy; 2025 Рублокс. Все права защищены.
+    </footer>
+</body>
+</html>
